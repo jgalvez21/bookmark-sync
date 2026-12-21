@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Bookmark Sync</title><link rel="stylesheet" href="ui.css">
+<style>body{width:340px;padding:12px}</style></head>
+<body>
+  <div class="row"><h1 class="grow">Bookmark Sync</h1><button id="settings">Settings</button></div>
+  <div id="statusLine" class="muted">Loading…</div>
+
+  <section id="setup" class="hidden">
+    <h2>Set up this PC</h2>
+    <label for="code">Setup code (from Settings on a PC that's already syncing)</label>
+    <textarea id="code" rows="3" placeholder="HSYNC1-…"></textarea>
+    <label for="joinPass">Sync passphrase</label>
+    <input id="joinPass" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:8px"><button id="join" class="primary grow">Set up this PC</button></div>
+    <div id="joinErr" class="bad"></div>
+    <p class="muted">First PC? Click <b>Settings</b> to connect your GitHub repo.</p>
+  </section>
+
+  <section id="connect" class="hidden">
+    <label for="pass">Sync passphrase</label>
+    <div class="muted">Needed once on this PC. Use the same one on all your PCs.</div>
+    <div class="row" style="margin-top:6px"><input id="pass" type="password" class="grow" autocomplete="current-password"><button id="go" class="primary">Start syncing</button></div>
+    <div id="connectErr" class="bad"></div>
+  </section>
+
+  <div class="row" style="margin-top:10px"><button id="sync" class="grow">Sync now</button></div>
+  <script type="module" src="src/popup.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Bookmark Sync – Settings</title><link rel="stylesheet" href="ui.css">
+<style>main{max-width:560px;margin:24px auto;padding:0 16px}</style></head>
+<body><main>
+  <h1>Bookmark Sync settings</h1>
+  <p class="muted">Use the same repo and sync passphrase on all your PCs. Only encrypted data is stored in the repo.</p>
+  <form id="form">
+    <label for="owner">GitHub username (repo owner)</label><input id="owner" required>
+    <label for="repo">Private repo name</label><input id="repo" placeholder="bookmark-sync-data" required>
+    <label for="token">Fine-grained access token</label><input id="token" type="password" placeholder="github_pat_…" required>
+    <div class="muted">Only for this one repo, with "Contents: read and write". It is stored on this machine only.</div>
+    <label for="path">File name in the repo</label><input id="path">
+    <label for="device">This PC's name</label><input id="device" placeholder="e.g. laptop">
+    <label for="intervalMin">Sync every (minutes)</label><input id="intervalMin" type="number" min="1">
+    <label class="check"><input type="checkbox" id="dedupe"> Remove duplicate bookmarks (same address) on all PCs</label>
+    <div class="muted">Keeps the copy you'd see first: Bookmarks bar before Other bookmarks, top of a folder before the bottom, and outer folders before inner ones.</div>
+    <div class="row" style="margin-top:14px"><button class="primary" type="submit">Save</button><button type="button" id="test">Test connection</button></div>
+    <div id="msg"></div>
+  </form>
+  <h2>Set up your other PCs</h2>
+  <p class="muted">On each other PC: install the extension, click its icon, paste this code and type your sync passphrase. The code is encrypted with your passphrase, so it's useless without it, but still keep it private.</p>
+  <div class="row"><button id="showCode">Show setup code</button><button id="copyCode" class="hidden">Copy</button></div>
+  <textarea id="code" class="hidden" rows="4" readonly style="margin-top:8px;font-family:monospace;font-size:12px"></textarea>
+  <div id="codeMsg" class="muted"></div>
+
+  <h2>Danger zone</h2>
+  <p class="muted">Forget this PC's sync state, then re-link from GitHub when you next enter the passphrase. Your bookmarks stay; nothing on GitHub is deleted.</p>
+  <button id="reset" class="danger">Reset this PC</button>
+  <script type="module" src="src/options.js"></script>
+</main></body></html>
