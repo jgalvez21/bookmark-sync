@@ -84,6 +84,10 @@ The first sync on a PC with lots of bookmarks may remove many duplicates at once
 - `node --test test/unit.test.mjs` covers the merge logic (three simulated PCs, deletes, conflicts, cycles, duplicate removal) and the encryption.
 - `node test/e2e.cjs` needs Playwright. It runs three real Chromium browsers with the extension against a fake GitHub API, and checks joining with a setup code, duplicate removal across PCs, merging without duplicates, propagating deletes, renames and new bookmarks across all three, wrong-passphrase rejection, and that no plaintext reaches the server.
 
+## Sponsor
+
+If Bookmark Sync is useful to you, you can support it on [GitHub Sponsors](https://github.com/sponsors/jgalvez21). ♥
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
